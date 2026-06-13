@@ -1,0 +1,108 @@
+# pulp-faction .gitignore
+# started this properly after Kenji almost pushed the whole effluent dataset to github
+# that was a fun friday. never again.
+
+# --- secrets / credentials ---
+.env
+.env.*
+!.env.example
+*.secret
+secrets/
+config/local.py
+config/production.py
+local_settings.py
+credentials.json
+service_account.json
+
+# these keep appearing somehow, como diablos
+*_key.txt
+*_token.txt
+api_keys.txt
+broker_creds.yaml
+
+# --- the effluent dataset situation (see JIRA-1142) ---
+# DO NOT COMMIT. the 2.3GB test set broke main for 4 days in march
+data/effluent/
+data/raw/
+effluent_test_dataset_v*/
+*.effluent.bin
+effluent_dump_*.tar.gz
+# legacy path from when Rosario still ran the data pipeline
+mill_outputs/legacy_effluent/
+
+# --- sensor dumps (CSV hell) ---
+sensor_dumps/
+*.sensor.csv
+*_discharge_*.csv
+epa_telemetry_raw/
+discharge_log_*.csv
+# TODO: ask Priya about whether we need the compressed ones too
+*.sensor.csv.gz
+*.sensor.csv.bz2
+biomass_readings/raw/
+ph_levels_dump*/
+
+# --- build artifacts ---
+__pycache__/
+*.py[cod]
+*.pyo
+.pytest_cache/
+dist/
+build/
+*.egg-info/
+.eggs/
+*.so
+*.dylib
+
+# --- venv / deps ---
+venv/
+.venv/
+env/
+ENV/
+node_modules/
+
+# --- IDE ---
+.idea/
+.vscode/
+*.swp
+*.swo
+*~
+.DS_Store
+Thumbs.db
+
+# --- logs ---
+logs/
+*.log
+compliance_run_*.log
+epa_submission_log_*.txt
+# Dmitri said to keep the audit logs but NOT commit them — they go to S3
+audit_logs/
+
+# --- reports (generated, not source) ---
+reports/generated/
+*.pdf
+# except the EPA template we actually version-control
+!docs/epa_discharge_template_2021.pdf
+
+# --- database / migrations mess ---
+*.sqlite
+*.sqlite3
+db.sqlite3
+local.db
+# не трогай это — CR-2291 still open
+migration_scratch/
+
+# --- jupyter notebooks (output cells only, kind of) ---
+# ugh I know I know. leaving this out for now til we decide
+# .ipynb
+
+# --- carbon offset broker staging files ---
+offset_staging/
+carbon_credit_cache/
+broker_queue_dump_*.json
+tmp_offset_calculations/
+
+# TODO: figure out what to do with the 1991 spreadsheet imports
+# they keep generating like 400MB of normalized CSVs and nobody wants them in git
+legacy_import_output/
+spreadsheet_migrations/output/
